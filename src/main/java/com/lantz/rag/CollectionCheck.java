@@ -1,0 +1,38 @@
+package com.lantz.rag;
+
+import io.qdrant.client.grpc.Collections.CollectionInfo;
+import io.qdrant.client.grpc.Collections.VectorParams;
+import io.qdrant.client.grpc.Collections.VectorsConfig;
+
+/**
+ * Checks that a collection's vector settings match the embedding model: one unnamed vector of the
+ * model's size with {@link RagContract#DISTANCE}. A mismatch makes every search silently return
+ * nothing or noise.
+ */
+public final class CollectionCheck {
+
+  private CollectionCheck() {}
+
+  /**
+   * Describes how the collection's vector settings differ from what the contract expects.
+   *
+   * @param info the collection's info
+   * @param dimension the embedding model's vector size
+   * @return the problem, or {@code null} when the collection matches
+   */
+  @SuppressWarnings("PMD.OnlyOneReturn") // guard clauses read clearer than one exit here
+  public static String mismatch(final CollectionInfo info, final int dimension) {
+    final VectorsConfig vectors = info.getConfig().getParams().getVectorsConfig();
+    if (!vectors.hasParams()) {
+      return "it uses named vectors; the router expects one unnamed vector";
+    }
+    final VectorParams params = vectors.getParams();
+    if (params.getSize() != dimension) {
+      return "vector size " + params.getSize() + ", embedding model produces " + dimension;
+    }
+    if (params.getDistance() != RagContract.DISTANCE) {
+      return "distance " + params.getDistance() + ", expected " + RagContract.DISTANCE;
+    }
+    return null;
+  }
+}

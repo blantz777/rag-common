@@ -1,0 +1,1212 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "rag-common",
+    "languages": [
+      "batch",
+      "gradle",
+      "java",
+      "markdown",
+      "shell",
+      "xml"
+    ],
+    "frameworks": [
+      "LangChain4j",
+      "Qdrant",
+      "JUnit",
+      "Gradle"
+    ],
+    "description": "Plain Java 21 library holding the Qdrant RAG contract shared by ingest-watcher (writer) and Ai-router (reader): collection settings, payload keys, embedding model and splitter, payload decoding, search and collection checks.",
+    "analyzedAt": "2026-11-09T21:03:17.060Z",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Library overview describing rag-common as the Qdrant RAG contract shared by ingest-watcher and Ai-router, with a per-class table (RagContract, RagModels, ChunkPayload, QdrantSearcher, CollectionCheck), pinned dependency versions and composite-build instructions.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "rag"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "build.gradle",
+      "summary": "Gradle build for the plain Java 21 java-library: exposes LangChain4j 1.21.0, the AllMiniLM-L6-v2 embedding model and the Qdrant client as api dependencies, and wires Spotless, PMD 7.3.0, JaCoCo 95% LINE/BRANCH gates, OWASP dependency check, Javadoc expansion and mavenLocal publishing.",
+      "tags": [
+        "build-system",
+        "configuration",
+        "gradle",
+        "quality-gates",
+        "publishing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Test JVM gets --enable-native-access because RagModelsTest loads ONNX Runtime natives when building the embedding model."
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Standard Gradle wrapper launcher for Windows that locates java (JAVA_HOME or PATH) and runs the wrapper jar.",
+      "tags": [
+        "build-system",
+        "script",
+        "gradle-wrapper",
+        "windows"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Batch control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
+    },
+    {
+      "id": "config:pmd-ruleset.xml",
+      "type": "config",
+      "name": "pmd-ruleset.xml",
+      "filePath": "pmd-ruleset.xml",
+      "summary": "PMD 7 ruleset enabling the bestpractices, codestyle, design, errorprone, multithreading, performance and security categories with a curated list of excluded noisy rules.",
+      "tags": [
+        "configuration",
+        "static-analysis",
+        "code-quality",
+        "pmd"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:settings.gradle",
+      "type": "config",
+      "name": "settings.gradle",
+      "filePath": "settings.gradle",
+      "summary": "Gradle settings naming the root project rag-common.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "gradle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves the app home and runs the wrapper jar to bootstrap the pinned Gradle version.",
+      "tags": [
+        "build-system",
+        "entry-point",
+        "script",
+        "gradle-wrapper"
+      ],
+      "complexity": "complex",
+      "filePath": "gradlew",
+      "languageNotes": "Generated boilerplate; small warn/die helper functions only."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "file",
+      "name": "ChunkPayload.java",
+      "summary": "Decodes a Qdrant point payload written under the RAG contract back into a LangChain4j TextSegment, keeping each metadata value's native type.",
+      "tags": [
+        "serialization",
+        "utility",
+        "qdrant",
+        "rag",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/main/java/com/lantz/rag/ChunkPayload.java",
+      "languageNotes": "Uses a Java 21 arrow-form switch over the protobuf Value kind case."
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/ChunkPayload.java:ChunkPayload",
+      "type": "class",
+      "name": "ChunkPayload",
+      "summary": "Static utility that converts a Qdrant payload map into a TextSegment with typed metadata.",
+      "tags": [
+        "serialization",
+        "utility",
+        "qdrant"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/main/java/com/lantz/rag/ChunkPayload.java",
+      "lineRange": [
+        10,
+        58
+      ]
+    },
+    {
+      "id": "function:src/main/java/com/lantz/rag/ChunkPayload.java:toTextSegment",
+      "type": "function",
+      "name": "toTextSegment",
+      "summary": "Extracts the flat-string text_segment and copies every other payload key into metadata; returns empty when no flat-string text exists.",
+      "tags": [
+        "serialization",
+        "decoding",
+        "rag"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/ChunkPayload.java",
+      "lineRange": [
+        21,
+        35
+      ]
+    },
+    {
+      "id": "function:src/main/java/com/lantz/rag/ChunkPayload.java:putValue",
+      "type": "function",
+      "name": "putValue",
+      "summary": "Copies one protobuf payload value into metadata by kind (string, integer, double, boolean-as-string), skipping null/list/struct values.",
+      "tags": [
+        "serialization",
+        "type-mapping",
+        "utility"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/ChunkPayload.java",
+      "lineRange": [
+        47,
+        57
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "file",
+      "name": "CollectionCheck.java",
+      "summary": "Validates that a Qdrant collection's vector configuration (single unnamed vector, size, cosine distance) matches the embedding model, so searches don't silently return noise.",
+      "tags": [
+        "validation",
+        "qdrant",
+        "utility",
+        "rag",
+        "tested"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/CollectionCheck.java"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/CollectionCheck.java:CollectionCheck",
+      "type": "class",
+      "name": "CollectionCheck",
+      "summary": "Static checker that reports collection vector-config mismatches against the RAG contract.",
+      "tags": [
+        "validation",
+        "qdrant"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/CollectionCheck.java",
+      "lineRange": [
+        12,
+        38
+      ]
+    },
+    {
+      "id": "function:src/main/java/com/lantz/rag/CollectionCheck.java:mismatch",
+      "type": "function",
+      "name": "mismatch",
+      "summary": "Returns a human-readable description of the first vector-setting mismatch (named vectors, wrong size, wrong distance) or null when the collection matches.",
+      "tags": [
+        "validation",
+        "guard-clauses",
+        "qdrant"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/CollectionCheck.java",
+      "lineRange": [
+        23,
+        37
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "file",
+      "name": "QdrantSearcher.java",
+      "summary": "Embeds query text and searches a Qdrant collection over gRPC, returning decoded scored segments or just the top score.",
+      "tags": [
+        "service",
+        "qdrant",
+        "search",
+        "rag",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/main/java/com/lantz/rag/QdrantSearcher.java"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/QdrantSearcher.java:QdrantSearcher",
+      "type": "class",
+      "name": "QdrantSearcher",
+      "summary": "Search service wrapping a QdrantClient, collection name and embedding model; decodes hits via ChunkPayload.",
+      "tags": [
+        "service",
+        "search",
+        "qdrant"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "lineRange": [
+        16,
+        86
+      ]
+    },
+    {
+      "id": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:search",
+      "type": "function",
+      "name": "search",
+      "summary": "Runs a thresholded payload-enabled search and returns ScoredSegments in Qdrant order, skipping points without flat-string text.",
+      "tags": [
+        "search",
+        "api",
+        "rag"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "lineRange": [
+        47,
+        60
+      ]
+    },
+    {
+      "id": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:request",
+      "type": "function",
+      "name": "request",
+      "summary": "Embeds the text and builds a SearchPoints request with the vector, collection name and limit.",
+      "tags": [
+        "builder",
+        "embedding",
+        "qdrant"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "lineRange": [
+        75,
+        85
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "file",
+      "name": "RagContract.java",
+      "summary": "Constants holder defining the shared Qdrant RAG contract: default collection, vector dimension and distance, chunking parameters and payload key names.",
+      "tags": [
+        "config",
+        "constants",
+        "rag",
+        "qdrant",
+        "contract",
+        "tested"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/RagContract.java"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/RagContract.java:RagContract",
+      "type": "class",
+      "name": "RagContract",
+      "summary": "Non-instantiable constants class with collection settings, chunk size/overlap and payload keys (text_segment, path, source, chunk_index, etc.) plus the keyword-indexed key list.",
+      "tags": [
+        "constants",
+        "contract",
+        "config"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/RagContract.java",
+      "lineRange": [
+        14,
+        60
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "file",
+      "name": "RagModels.java",
+      "summary": "Factory for the AllMiniLM-L6-v2 embedding model and recursive document splitter that writer and reader must share.",
+      "tags": [
+        "factory",
+        "embedding",
+        "rag",
+        "langchain4j",
+        "tested"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/RagModels.java"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/RagModels.java:RagModels",
+      "type": "class",
+      "name": "RagModels",
+      "summary": "Static factory producing the contract's embedding model and recursive splitter configured from RagContract chunk settings.",
+      "tags": [
+        "factory",
+        "embedding",
+        "langchain4j"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/RagModels.java",
+      "lineRange": [
+        12,
+        35
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "file",
+      "name": "ScoredSegment.java",
+      "summary": "Record pairing a Qdrant similarity score with a decoded TextSegment, representing one search hit.",
+      "tags": [
+        "data-model",
+        "record",
+        "search"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/ScoredSegment.java",
+      "languageNotes": "Java record providing an immutable value type."
+    },
+    {
+      "id": "class:src/main/java/com/lantz/rag/ScoredSegment.java:ScoredSegment",
+      "type": "class",
+      "name": "ScoredSegment",
+      "summary": "Immutable record (score, segment) for a single search hit.",
+      "tags": [
+        "data-model",
+        "record"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/ScoredSegment.java",
+      "lineRange": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "file:src/main/java/com/lantz/rag/package-info.java",
+      "type": "file",
+      "name": "package-info.java",
+      "summary": "Package-level Javadoc describing com.lantz.rag as the RAG contract shared by ingest-watcher and Ai-router and listing its main classes.",
+      "tags": [
+        "documentation",
+        "package-info",
+        "rag"
+      ],
+      "complexity": "simple",
+      "filePath": "src/main/java/com/lantz/rag/package-info.java"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "type": "file",
+      "name": "ChunkPayloadTest.java",
+      "summary": "Unit tests for ChunkPayload decoding: typed metadata preservation, empty result without text, and empty result when text is not a flat string.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit",
+        "rag"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/test/java/com/lantz/rag/ChunkPayloadTest.java"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/rag/ChunkPayloadTest.java:ChunkPayloadTest",
+      "type": "class",
+      "name": "ChunkPayloadTest",
+      "summary": "Unit tests for ChunkPayload decoding: typed metadata preservation, empty result without text, and empty result when text is not a flat string.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit"
+      ],
+      "complexity": "simple",
+      "filePath": "src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "lineRange": [
+        16,
+        65
+      ]
+    },
+    {
+      "id": "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "type": "file",
+      "name": "CollectionCheckTest.java",
+      "summary": "Unit tests for CollectionCheck.mismatch covering matching collections, named vectors, wrong vector size and wrong distance.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit",
+        "rag"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/test/java/com/lantz/rag/CollectionCheckTest.java"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/rag/CollectionCheckTest.java:CollectionCheckTest",
+      "type": "class",
+      "name": "CollectionCheckTest",
+      "summary": "Unit tests for CollectionCheck.mismatch covering matching collections, named vectors, wrong vector size and wrong distance.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit"
+      ],
+      "complexity": "simple",
+      "filePath": "src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "lineRange": [
+        14,
+        64
+      ]
+    },
+    {
+      "id": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "type": "file",
+      "name": "QdrantSearcherTest.java",
+      "summary": "Unit tests for QdrantSearcher using stubbed embedding model and Qdrant client: hit decoding, skipping text-less points, top-score request shape and empty-collection score.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit",
+        "rag"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/test/java/com/lantz/rag/QdrantSearcherTest.java"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/rag/QdrantSearcherTest.java:QdrantSearcherTest",
+      "type": "class",
+      "name": "QdrantSearcherTest",
+      "summary": "Unit tests for QdrantSearcher using stubbed embedding model and Qdrant client: hit decoding, skipping text-less points, top-score request shape and empty-collection score.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit"
+      ],
+      "complexity": "simple",
+      "filePath": "src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "lineRange": [
+        22,
+        84
+      ]
+    },
+    {
+      "id": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "type": "file",
+      "name": "RagModelsTest.java",
+      "summary": "Unit tests verifying the embedding model dimension, splitter chunk size and payload key names against the LangChain4j Qdrant layout.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit",
+        "rag"
+      ],
+      "complexity": "simple",
+      "filePath": "src/test/java/com/lantz/rag/RagModelsTest.java"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/rag/RagModelsTest.java:RagModelsTest",
+      "type": "class",
+      "name": "RagModelsTest",
+      "summary": "Unit tests verifying the embedding model dimension, splitter chunk size and payload key names against the LangChain4j Qdrant layout.",
+      "tags": [
+        "test",
+        "unit-test",
+        "junit"
+      ],
+      "complexity": "simple",
+      "filePath": "src/test/java/com/lantz/rag/RagModelsTest.java",
+      "lineRange": [
+        11,
+        33
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/package-info.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "config:pmd-ruleset.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle",
+      "target": "config:build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "file:gradlew",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:build.gradle",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/package-info.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "class:src/main/java/com/lantz/rag/ChunkPayload.java:ChunkPayload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "class:src/main/java/com/lantz/rag/ChunkPayload.java:ChunkPayload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "function:src/main/java/com/lantz/rag/ChunkPayload.java:toTextSegment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "function:src/main/java/com/lantz/rag/ChunkPayload.java:toTextSegment",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "function:src/main/java/com/lantz/rag/ChunkPayload.java:putValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "class:src/main/java/com/lantz/rag/CollectionCheck.java:CollectionCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "class:src/main/java/com/lantz/rag/CollectionCheck.java:CollectionCheck",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "function:src/main/java/com/lantz/rag/CollectionCheck.java:mismatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "function:src/main/java/com/lantz/rag/CollectionCheck.java:mismatch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "class:src/main/java/com/lantz/rag/QdrantSearcher.java:QdrantSearcher",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "class:src/main/java/com/lantz/rag/QdrantSearcher.java:QdrantSearcher",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:search",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:search",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "target": "class:src/main/java/com/lantz/rag/RagContract.java:RagContract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "target": "class:src/main/java/com/lantz/rag/RagContract.java:RagContract",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "target": "class:src/main/java/com/lantz/rag/RagModels.java:RagModels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "target": "class:src/main/java/com/lantz/rag/RagModels.java:RagModels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "target": "class:src/main/java/com/lantz/rag/ScoredSegment.java:ScoredSegment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "target": "class:src/main/java/com/lantz/rag/ScoredSegment.java:ScoredSegment",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "target": "class:src/test/java/com/lantz/rag/ChunkPayloadTest.java:ChunkPayloadTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "target": "class:src/test/java/com/lantz/rag/ChunkPayloadTest.java:ChunkPayloadTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "target": "class:src/test/java/com/lantz/rag/CollectionCheckTest.java:CollectionCheckTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "target": "class:src/test/java/com/lantz/rag/CollectionCheckTest.java:CollectionCheckTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "target": "class:src/test/java/com/lantz/rag/QdrantSearcherTest.java:QdrantSearcherTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "target": "class:src/test/java/com/lantz/rag/QdrantSearcherTest.java:QdrantSearcherTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "target": "class:src/test/java/com/lantz/rag/RagModelsTest.java:RagModelsTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "target": "class:src/test/java/com/lantz/rag/RagModelsTest.java:RagModelsTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "target": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "target": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:search",
+      "target": "function:src/main/java/com/lantz/rag/ChunkPayload.java:toTextSegment",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:search",
+      "target": "function:src/main/java/com/lantz/rag/QdrantSearcher.java:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/rag/ChunkPayload.java:toTextSegment",
+      "target": "function:src/main/java/com/lantz/rag/ChunkPayload.java:putValue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/package-info.java",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/package-info.java",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/package-info.java",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/package-info.java",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/rag/package-info.java",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:contract",
+      "name": "RAG Contract",
+      "description": "Shared Qdrant RAG contract definitions: collection settings and payload key constants, the AllMiniLM embedding model and splitter factory, the scored-segment result record, and package documentation that both ingest-watcher and Ai-router depend on.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/RagContract.java",
+        "file:src/main/java/com/lantz/rag/RagModels.java",
+        "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+        "file:src/main/java/com/lantz/rag/package-info.java"
+      ]
+    },
+    {
+      "id": "layer:retrieval",
+      "name": "Retrieval and Validation",
+      "description": "Reader-side behavior built on the contract: decoding Qdrant point payloads into LangChain4j segments, embedding-and-searching collections over gRPC, and checking a collection's vector configuration matches the contract.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+        "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+        "file:src/main/java/com/lantz/rag/CollectionCheck.java"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Tests",
+      "description": "JUnit unit tests covering payload decoding, collection checks, stubbed Qdrant searches, and the embedding model and splitter contract values.",
+      "nodeIds": [
+        "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java",
+        "file:src/test/java/com/lantz/rag/CollectionCheckTest.java",
+        "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java",
+        "file:src/test/java/com/lantz/rag/RagModelsTest.java"
+      ]
+    },
+    {
+      "id": "layer:build-config",
+      "name": "Build and Documentation",
+      "description": "Gradle build and settings, PMD ruleset, Gradle wrapper launchers, and the README describing the library's role between ingest-watcher and Ai-router.",
+      "nodeIds": [
+        "config:build.gradle",
+        "config:settings.gradle",
+        "config:pmd-ruleset.xml",
+        "file:gradlew",
+        "file:gradlew.bat",
+        "document:README.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "rag-common is a small plain Java 21 library (no Spring) that holds the Qdrant RAG contract shared by two applications: ingest-watcher writes chunks into a Qdrant collection and Ai-router searches it. The README's class table is the map for this tour, and the package-info Javadoc restates the same role at the package level. The key idea: anything both sides must agree on lives here, so the writer and reader cannot drift apart.",
+      "nodeIds": [
+        "document:README.md",
+        "file:src/main/java/com/lantz/rag/package-info.java"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The Shared Contract",
+      "description": "RagContract is the most depended-upon file in the project: a constants holder with the default collection name (documents_v2), the 384-dimension cosine vector settings, the chunking parameters (2048 characters with 256 overlap) and every payload key name such as text_segment, path and doc_hash. Every other class and most tests reference it. Changing a value here is effectively a schema change for the Qdrant collection, so it must move in step across both consumers.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/RagContract.java"
+      ],
+      "languageLesson": "A Java constants holder is a final class with a private constructor and public static final fields. Primitive and String constants are inlined at compile time into callers, so consumers must be recompiled when a value changes, which is one reason the README recommends building rag-common together with its apps."
+    },
+    {
+      "order": 3,
+      "title": "Embedding Model and Splitter",
+      "description": "RagModels builds the two pieces both sides must share beyond plain constants: the AllMiniLM-L6-v2 embedding model and the recursive document splitter configured from Step 2's chunk sizes. If ingest-watcher embedded with one model and Ai-router queried with another, similarity scores would be meaningless, so centralizing the factory guarantees identical vectors. RagModelsTest pins the 384 dimension, the splitter chunk size and the payload key names against LangChain4j's Qdrant layout.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/RagModels.java",
+        "file:src/test/java/com/lantz/rag/RagModelsTest.java"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Decoding Point Payloads",
+      "description": "Points are written through LangChain4j's QdrantEmbeddingStore, which stores the chunk text as a flat string under text_segment and each metadata entry as its own payload key. ChunkPayload reverses that: it turns a Qdrant payload back into a LangChain4j TextSegment, copying metadata values with their native types and returning empty when the text is missing or not a flat string. ChunkPayloadTest covers exactly those cases.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+        "file:src/test/java/com/lantz/rag/ChunkPayloadTest.java"
+      ],
+      "languageLesson": "Returning Optional<TextSegment> instead of null makes the 'no usable text' case explicit in the type, so callers like QdrantSearcher must decide what to do with a point that cannot be decoded."
+    },
+    {
+      "order": 5,
+      "title": "Searching a Collection",
+      "description": "QdrantSearcher ties the previous steps together on the reader side: it embeds query text with the Step 3 model, sends a search over gRPC to Qdrant, and decodes each hit with ChunkPayload into a ScoredSegment record pairing the similarity score with the segment. search(text, limit, minScore) returns full hits, while topScore(text) is a cheap top-1 search without payload. Its tests use a stubbed embedding model and Qdrant client to check hit decoding, skipping text-less points and the request shape.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+        "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+        "file:src/test/java/com/lantz/rag/QdrantSearcherTest.java"
+      ],
+      "languageLesson": "ScoredSegment is a Java record: a concise immutable data carrier whose constructor, accessors, equals, hashCode and toString are generated by the compiler, ideal for a simple search-hit value."
+    },
+    {
+      "order": 6,
+      "title": "Validating Collection Settings",
+      "description": "CollectionCheck guards against a silent failure mode: searching a collection whose vectors were created with a different size or distance than the contract. mismatch(CollectionInfo, dimension) checks for a single unnamed vector with the expected size and cosine distance from Step 2, returning a human-readable description of the difference or null when everything matches. CollectionCheckTest exercises the matching, named-vector, wrong-size and wrong-distance cases.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+        "file:src/test/java/com/lantz/rag/CollectionCheckTest.java"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Build and Quality Gates",
+      "description": "build.gradle defines the java-library and exposes LangChain4j 1.21.0, the AllMiniLM-L6-v2 embedding artifact and the Qdrant client 1.17.0 as api dependencies, so consumers inherit exactly the versions the contract was built against. ./gradlew check runs Spotless, PMD with the curated pmd-ruleset.xml, the tests from earlier steps and a JaCoCo line and branch coverage gate of 95 percent. The Gradle wrapper scripts pin the Gradle version, and the README explains building it together with ingest-watcher and Ai-router through the cluster-build composite.",
+      "nodeIds": [
+        "config:build.gradle",
+        "config:pmd-ruleset.xml",
+        "config:settings.gradle",
+        "file:gradlew"
+      ],
+      "languageLesson": "In Gradle's java-library plugin, 'api' dependencies leak onto consumers' compile classpath while 'implementation' dependencies stay internal. rag-common uses api because its public methods expose LangChain4j and Qdrant types directly."
+    }
+  ]
+}

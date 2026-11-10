@@ -1,0 +1,33 @@
+# rag-common
+
+`com.lantz:rag-common` — the Qdrant RAG contract shared by **ingest-watcher** (writes the
+collection) and **Ai-router** (searches it). Plain Java 21, no Spring.
+
+| Class | What it holds |
+|---|---|
+| `RagContract` | Collection defaults (`documents_v2`, 384 dims, Cosine), chunking (2048 / 256 overlap) and payload keys (`text_segment`, `path`, `file`, `source`, `text_hash`, `chunk_index`, `doc_hash`, `ingested_at`) |
+| `RagModels` | Factories for the AllMiniLM-L6-v2 embedding model and the recursive document splitter |
+| `ChunkPayload` | Decodes a Qdrant payload into a LangChain4j `TextSegment` (text from `text_segment`, other keys copied with their types) |
+| `QdrantSearcher` | Embeds a text and searches a collection: `search(text, limit, minScore)` returns `ScoredSegment`s (payload, no vectors); `topScore(text)` is a top-1 search without payload |
+| `CollectionCheck` | `mismatch(CollectionInfo, dimension)` — describes how a collection's vector settings differ from the contract, or `null` |
+
+Points are written through LangChain4j's `QdrantEmbeddingStore`, which stores the chunk text as a
+flat string under `text_segment` and each metadata entry as its own payload key.
+
+## Dependencies
+
+Exposed as `api`: `dev.langchain4j:langchain4j` 1.21.0 (for `DocumentSplitters`; it brings
+`langchain4j-core`), `langchain4j-embeddings-all-minilm-l6-v2` 1.21.0-beta31 and `io.qdrant:client`
+1.17.0 — the versions Ai-router resolves through the LangChain4j 1.21.0 BOM. Keep them in step with
+both apps.
+
+## Build
+
+```bash
+./gradlew check                # Spotless, PMD 7.3.0, tests, JaCoCo LINE+BRANCH >= 95%
+```
+
+Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
+./check-all.sh rag-common` (rag-common, ingest-watcher, Ai-router — the apps get this source
+directly). `./gradlew publishToMavenLocal` (or `./gradlew publishLibraries` in cluster-build) is
+only needed to build one of the apps on its own, through its `mavenLocal()` repository.

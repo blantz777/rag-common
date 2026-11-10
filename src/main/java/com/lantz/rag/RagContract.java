@@ -1,0 +1,60 @@
+package com.lantz.rag;
+
+import io.qdrant.client.grpc.Collections.Distance;
+import java.util.List;
+
+/**
+ * The Qdrant contract shared by ingest-watcher (writer) and Ai-router (reader): collection
+ * settings, chunking parameters and payload keys.
+ *
+ * <p>Points are written through LangChain4j's {@code QdrantEmbeddingStore}, which stores the chunk
+ * text as a flat string under {@link #TEXT_SEGMENT} and every metadata entry as its own top-level
+ * payload key.
+ */
+@SuppressWarnings("PMD.DataClass") // a constants holder, not a data class
+public final class RagContract {
+
+  /** Default collection name. */
+  public static final String DEFAULT_COLLECTION = "documents_v2";
+
+  /** Vector size of the embedding model (AllMiniLM-L6-v2). */
+  public static final int DIMENSION = 384;
+
+  /** Vector distance the collection must use. */
+  public static final Distance DISTANCE = Distance.Cosine;
+
+  /** Maximum chunk size, in characters, of the recursive document splitter. */
+  public static final int CHUNK_SIZE = 2048;
+
+  /** Overlap, in characters, between consecutive chunks. */
+  public static final int CHUNK_OVERLAP = 256;
+
+  /** Payload key holding the chunk text (a flat string). */
+  public static final String TEXT_SEGMENT = "text_segment";
+
+  /** Payload key holding the document's path relative to the staging root. */
+  public static final String PATH = "path";
+
+  /** Payload key holding the document's file name. */
+  public static final String FILE = "file";
+
+  /** Payload key holding the source (top-level staging directory). */
+  public static final String SOURCE = "source";
+
+  /** Payload key holding the SHA-256 of the chunk text. */
+  public static final String TEXT_HASH = "text_hash";
+
+  /** Payload key holding the chunk's position in its document (an integer). */
+  public static final String CHUNK_INDEX = "chunk_index";
+
+  /** Payload key holding the hash of the whole document. */
+  public static final String DOC_HASH = "doc_hash";
+
+  /** Payload key holding the ISO-8601 ingest timestamp. */
+  public static final String INGESTED_AT = "ingested_at";
+
+  /** Payload keys that carry a keyword index (delete-by-path, text-hash dedupe, source filter). */
+  public static final List<String> KEYWORD_INDEXED = List.of(PATH, TEXT_HASH, SOURCE);
+
+  private RagContract() {}
+}
