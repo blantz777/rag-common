@@ -16,9 +16,9 @@ flat string under `text_segment` and each metadata entry as its own payload key.
 
 ## Dependencies
 
-Exposed as `api`: `dev.langchain4j:langchain4j` 1.21.0 (for `DocumentSplitters`; it brings
-`langchain4j-core`), `langchain4j-embeddings-all-minilm-l6-v2` 1.21.0-beta31 and `io.qdrant:client`
-1.17.0 — the versions Ai-router resolves through the LangChain4j 1.21.0 BOM. Keep them in step with
+Exposed as `api`: `dev.langchain4j:langchain4j` 1.23.0 (for `DocumentSplitters`; it brings
+`langchain4j-core`), `langchain4j-embeddings-all-minilm-l6-v2` 1.23.0-beta33 and `io.qdrant:client`
+1.17.0 — the versions Ai-router resolves through the LangChain4j 1.23.0 BOM. Keep them in step with
 both apps.
 
 ## Build
