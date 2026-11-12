@@ -1,7 +1,7 @@
 # rag-common
 
 `com.lantz:rag-common` — the Qdrant RAG contract shared by **ingest-watcher** (writes the
-collection) and **Ai-router** (searches it). Plain Java 21, no Spring.
+collection) and **Ai-router** (searches it). Plain Java 27, no Spring.
 
 | Class | What it holds |
 |---|---|
@@ -24,7 +24,7 @@ both apps.
 ## Build
 
 ```bash
-./gradlew check                # Spotless, PMD 7.3.0, tests, JaCoCo LINE+BRANCH >= 95%
+./gradlew check                # Spotless, PMD 7.29.0, tests, JaCoCo LINE+BRANCH >= 95%
 ```
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
