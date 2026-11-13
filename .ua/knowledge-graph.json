@@ -16,70 +16,11 @@
       "JUnit",
       "Gradle"
     ],
-    "description": "Plain Java 21 library holding the Qdrant RAG contract shared by ingest-watcher (writer) and Ai-router (reader): collection settings, payload keys, embedding model and splitter, payload decoding, search and collection checks.",
-    "analyzedAt": "2026-11-09T21:03:17.060Z",
-    "gitCommitHash": ""
+    "description": "Plain Java 27 library holding the Qdrant RAG contract shared by ingest-watcher (writer) and Ai-router (reader): collection settings, payload keys, embedding model and splitter, payload decoding, search and collection checks.",
+    "analyzedAt": "2026-11-13T19:39:35Z",
+    "gitCommitHash": "c67cfafed0a4ff12d2b76d882d8da077ae33228f"
   },
   "nodes": [
-    {
-      "id": "document:README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "README.md",
-      "summary": "Library overview describing rag-common as the Qdrant RAG contract shared by ingest-watcher and Ai-router, with a per-class table (RagContract, RagModels, ChunkPayload, QdrantSearcher, CollectionCheck), pinned dependency versions and composite-build instructions.",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "overview",
-        "rag"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:build.gradle",
-      "type": "config",
-      "name": "build.gradle",
-      "filePath": "build.gradle",
-      "summary": "Gradle build for the plain Java 21 java-library: exposes LangChain4j 1.21.0, the AllMiniLM-L6-v2 embedding model and the Qdrant client as api dependencies, and wires Spotless, PMD 7.3.0, JaCoCo 95% LINE/BRANCH gates, OWASP dependency check, Javadoc expansion and mavenLocal publishing.",
-      "tags": [
-        "build-system",
-        "configuration",
-        "gradle",
-        "quality-gates",
-        "publishing"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "Test JVM gets --enable-native-access because RagModelsTest loads ONNX Runtime natives when building the embedding model."
-    },
-    {
-      "id": "file:gradlew.bat",
-      "type": "file",
-      "name": "gradlew.bat",
-      "filePath": "gradlew.bat",
-      "summary": "Standard Gradle wrapper launcher for Windows that locates java (JAVA_HOME or PATH) and runs the wrapper jar.",
-      "tags": [
-        "build-system",
-        "script",
-        "gradle-wrapper",
-        "windows"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Batch control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
-    },
-    {
-      "id": "config:pmd-ruleset.xml",
-      "type": "config",
-      "name": "pmd-ruleset.xml",
-      "filePath": "pmd-ruleset.xml",
-      "summary": "PMD 7 ruleset enabling the bestpractices, codestyle, design, errorprone, multithreading, performance and security categories with a curated list of excluded noisy rules.",
-      "tags": [
-        "configuration",
-        "static-analysis",
-        "code-quality",
-        "pmd"
-      ],
-      "complexity": "moderate"
-    },
     {
       "id": "config:settings.gradle",
       "type": "config",
@@ -92,21 +33,6 @@
         "gradle"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:gradlew",
-      "type": "file",
-      "name": "gradlew",
-      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves the app home and runs the wrapper jar to bootstrap the pinned Gradle version.",
-      "tags": [
-        "build-system",
-        "entry-point",
-        "script",
-        "gradle-wrapper"
-      ],
-      "complexity": "complex",
-      "filePath": "gradlew",
-      "languageNotes": "Generated boilerplate; small warn/die helper functions only."
     },
     {
       "id": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
@@ -520,191 +446,83 @@
         11,
         33
       ]
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Library overview describing rag-common as the Qdrant RAG contract shared by ingest-watcher and Ai-router (plain Java 27, no Spring), with a per-class table (RagContract, RagModels, ChunkPayload, QdrantSearcher, CollectionCheck), pinned dependency versions (LangChain4j 1.23.0, embeddings 1.23.0-beta33, Qdrant client 1.17.0) and composite-build instructions.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "rag"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "build.gradle",
+      "summary": "Gradle build for the plain Java 27 java-library: exposes LangChain4j 1.23.0, the AllMiniLM-L6-v2 embedding model (1.23.0-beta33) and the Qdrant client 1.17.0 as api dependencies, and wires Spotless 8.10.4, PMD 7.29.0, JaCoCo 95% LINE/BRANCH gates, OWASP dependency check, Javadoc expansion and mavenLocal publishing.",
+      "tags": [
+        "build-system",
+        "configuration",
+        "gradle",
+        "quality-gates",
+        "publishing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Test JVM gets --enable-native-access because RagModelsTest loads ONNX Runtime natives when building the embedding model."
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Standard Gradle wrapper launcher for Windows that locates java (JAVA_HOME or PATH) and runs the wrapper jar.",
+      "tags": [
+        "build-system",
+        "script",
+        "gradle-wrapper",
+        "windows"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Batch control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
+    },
+    {
+      "id": "config:pmd-ruleset.xml",
+      "type": "config",
+      "name": "pmd-ruleset.xml",
+      "filePath": "pmd-ruleset.xml",
+      "summary": "PMD 7.29 ruleset enabling the bestpractices, codestyle, design, errorprone, multithreading, performance and security categories with a curated list of excluded noisy rules, including those added since PMD 7.3 so the original policy holds on Java 27.",
+      "tags": [
+        "configuration",
+        "static-analysis",
+        "code-quality",
+        "pmd"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves the app home and runs the wrapper jar to bootstrap the pinned Gradle version.",
+      "tags": [
+        "build-system",
+        "entry-point",
+        "script",
+        "gradle-wrapper"
+      ],
+      "complexity": "complex",
+      "filePath": "gradlew",
+      "languageNotes": "Generated boilerplate; small warn/die helper functions only."
     }
   ],
   "edges": [
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/rag/package-info.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "config:pmd-ruleset.xml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:settings.gradle",
-      "target": "config:build.gradle",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:gradlew.bat",
-      "target": "config:build.gradle",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:gradlew.bat",
-      "target": "file:gradlew",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "config:build.gradle",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/rag/package-info.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
     {
       "source": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
       "target": "class:src/main/java/com/lantz/rag/ChunkPayload.java:ChunkPayload",
@@ -1089,6 +907,188 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/rag/package-info.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/test/java/com/lantz/rag/RagModelsTest.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "config:pmd-ruleset.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle",
+      "target": "config:build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "file:gradlew",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:build.gradle",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/RagContract.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/RagModels.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/ChunkPayload.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/QdrantSearcher.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/CollectionCheck.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/ScoredSegment.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/rag/package-info.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
     }
   ],
   "layers": [
@@ -1142,7 +1142,7 @@
     {
       "order": 1,
       "title": "Project Overview",
-      "description": "rag-common is a small plain Java 21 library (no Spring) that holds the Qdrant RAG contract shared by two applications: ingest-watcher writes chunks into a Qdrant collection and Ai-router searches it. The README's class table is the map for this tour, and the package-info Javadoc restates the same role at the package level. The key idea: anything both sides must agree on lives here, so the writer and reader cannot drift apart.",
+      "description": "rag-common is a small plain Java 27 library (no Spring) that holds the Qdrant RAG contract shared by two applications: ingest-watcher writes chunks into a Qdrant collection and Ai-router searches it. The README's class table is the map for this tour, and the package-info Javadoc restates the same role at the package level. The key idea: anything both sides must agree on lives here, so the writer and reader cannot drift apart.",
       "nodeIds": [
         "document:README.md",
         "file:src/main/java/com/lantz/rag/package-info.java"
@@ -1199,7 +1199,7 @@
     {
       "order": 7,
       "title": "Build and Quality Gates",
-      "description": "build.gradle defines the java-library and exposes LangChain4j 1.21.0, the AllMiniLM-L6-v2 embedding artifact and the Qdrant client 1.17.0 as api dependencies, so consumers inherit exactly the versions the contract was built against. ./gradlew check runs Spotless, PMD with the curated pmd-ruleset.xml, the tests from earlier steps and a JaCoCo line and branch coverage gate of 95 percent. The Gradle wrapper scripts pin the Gradle version, and the README explains building it together with ingest-watcher and Ai-router through the cluster-build composite.",
+      "description": "build.gradle defines the Java 27 java-library and exposes LangChain4j 1.23.0, the AllMiniLM-L6-v2 embedding artifact (1.23.0-beta33) and the Qdrant client 1.17.0 as api dependencies, so consumers inherit exactly the versions the contract was built against. ./gradlew check runs Spotless, PMD 7.29 with the curated pmd-ruleset.xml, the tests from earlier steps and a JaCoCo line and branch coverage gate of 95 percent. The Gradle wrapper scripts pin the Gradle version, and the README explains building it together with ingest-watcher and Ai-router through the cluster-build composite.",
       "nodeIds": [
         "config:build.gradle",
         "config:pmd-ruleset.xml",
