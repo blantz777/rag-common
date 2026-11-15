@@ -29,5 +29,6 @@ both apps.
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh rag-common` (rag-common, ingest-watcher, Ai-router — the apps get this source
-directly). `./gradlew publishToMavenLocal` (or `./gradlew publishLibraries` in cluster-build) is
-only needed to build one of the apps on its own, through its `mavenLocal()` repository.
+directly). An app built on its own resolves `com.lantz:rag-common:1.0.1-SNAPSHOT` from the `ai` org's
+Maven registry on Forgejo, where CI publishes it after a passing push to master (`./gradlew
+publishLibraries` in cluster-build publishes by hand).
