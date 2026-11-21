@@ -48,6 +48,19 @@ class ChunkPayloadTest {
   }
 
   @Test
+  void decodesTheOptionalSummaryAndKeywords() {
+    Map<String, Value> payload = new HashMap<>();
+    payload.put(RagContract.TEXT_SEGMENT, str("chunk"));
+    payload.put(RagContract.SUMMARY, str("Dorma is an Atlantean."));
+    payload.put(RagContract.KEYWORDS, str("Namor, Dorma, Atlantis"));
+
+    Metadata md = ChunkPayload.toTextSegment(payload).orElseThrow().metadata();
+
+    assertThat(md.getString(RagContract.SUMMARY)).isEqualTo("Dorma is an Atlantean.");
+    assertThat(md.getString(RagContract.KEYWORDS)).isEqualTo("Namor, Dorma, Atlantis");
+  }
+
+  @Test
   void emptyWithoutText() {
     assertThat(ChunkPayload.toTextSegment(Map.of(RagContract.SOURCE, str("x")))).isEmpty();
   }

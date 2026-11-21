@@ -53,6 +53,21 @@ public final class RagContract {
   /** Payload key holding the ISO-8601 ingest timestamp. */
   public static final String INGESTED_AT = "ingested_at";
 
+  /**
+   * Optional payload key holding a one-sentence summary of the whole document (a flat string),
+   * written by Apple's on-device model at ingest time and copied to every chunk of the document.
+   * Absent when the writer is off, skipped the source, or the model gave nothing
+   * (ingest-watcher#1).
+   */
+  public static final String SUMMARY = "summary";
+
+  /**
+   * Optional payload key holding up to six proper names and key terms of the whole document,
+   * comma-separated in one flat string (LangChain4j metadata has no list values). Written with
+   * {@link #SUMMARY}, under the same conditions.
+   */
+  public static final String KEYWORDS = "keywords";
+
   /** Payload keys that carry a keyword index (delete-by-path, text-hash dedupe, source filter). */
   public static final List<String> KEYWORD_INDEXED = List.of(PATH, TEXT_HASH, SOURCE);
 
