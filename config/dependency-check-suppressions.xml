@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OWASP dependency-check suppressions for rag-common (a copy of build-logic's, cluster-build#8).
+     Each one says why it is a false positive and when it was checked; remove it when it no
+     longer applies. -->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+  <suppress>
+    <notes><![CDATA[
+      CVE-2026-0994 is in Python's protobuf (json_format), not protobuf-java: matched by name
+      only. Checked 2026-11-22 against protobuf-java 4.36.2 (rag-common, Ai-router, ingest-watcher, via gRPC
+      and the Qdrant client).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/com\.google\.protobuf/protobuf-java(-util)?@.*$</packageUrl>
+    <cve>CVE-2026-0994</cve>
+  </suppress>
+</suppressions>
