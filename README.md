@@ -5,7 +5,7 @@ collection) and **Ai-router** (searches it). Plain Java 27, no Spring.
 
 | Class | What it holds |
 |---|---|
-| `RagContract` | Collection defaults (`documents_v2`, 384 dims, Cosine), chunking (2048 / 256 overlap) and payload keys (`text_segment`, `path`, `file`, `source`, `text_hash`, `chunk_index`, `doc_hash`, `ingested_at`, and the optional `summary` / `keywords`: one sentence and up to six comma-separated terms for the whole document, from Apple's on-device model, copied to every chunk; absent on most points — ingest-watcher#1) |
+| `RagContract` | Collection defaults (`documents_v2`, 384 dims, Cosine), chunking (2048 / 256 overlap) and payload keys (`text_segment`, `path`, `file`, `source`, `text_hash`, `chunk_index`, `doc_hash`, `ingested_at`, and the optional `summary` / `keywords`: one sentence and up to six comma-separated terms for the whole document, from Apple's on-device model, copied to every chunk; absent on most points — ingest-watcher#1; and the optional `published_at` / `link` of an RSS feed item, an RFC 3339 UTC time with a datetime index (`DATETIME_INDEXED`) and the item's URL — ingest-watcher#2) |
 | `RagModels` | Factories for the AllMiniLM-L6-v2 embedding model and the recursive document splitter |
 | `ChunkPayload` | Decodes a Qdrant payload into a LangChain4j `TextSegment` (text from `text_segment`, other keys copied with their types) |
 | `QdrantSearcher` | Embeds a text and searches a collection: `search(text, limit, minScore)` returns `ScoredSegment`s (payload, no vectors); `topScore(text)` is a top-1 search without payload |

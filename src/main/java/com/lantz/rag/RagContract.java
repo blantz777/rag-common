@@ -68,8 +68,24 @@ public final class RagContract {
    */
   public static final String KEYWORDS = "keywords";
 
-  /** Payload keys that carry a keyword index (delete-by-path, text-hash dedupe, source filter). */
+  /**
+   * Optional payload key holding when a feed item was published, as an RFC 3339 UTC timestamp
+   * ({@code 2026-11-22T13:05:00Z}); the item's first-seen time when the feed gives none. Only RSS
+   * item documents carry it (ingest-watcher#2). It has a datetime index, so a reader can filter on
+   * it ("published since yesterday").
+   */
+  public static final String PUBLISHED_AT = "published_at";
+
+  /**
+   * Optional payload key holding a feed item's link (its article URL), with {@link #PUBLISHED_AT}.
+   */
+  public static final String LINK = "link";
+
+  /** Payload keys that carry a keyword index (delete-by-path, source delete and filter). */
   public static final List<String> KEYWORD_INDEXED = List.of(PATH, TEXT_HASH, SOURCE);
+
+  /** Payload keys that carry a datetime index (range filters on RFC 3339 timestamps). */
+  public static final List<String> DATETIME_INDEXED = List.of(PUBLISHED_AT);
 
   private RagContract() {}
 }
