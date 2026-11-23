@@ -5,11 +5,21 @@ collection) and **Ai-router** (searches it). Plain Java 27, no Spring.
 
 | Class | What it holds |
 |---|---|
-| `RagContract` | Collection defaults (`documents_v2`, 384 dims, Cosine), chunking (2048 / 256 overlap) and payload keys (`text_segment`, `path`, `file`, `source`, `text_hash`, `chunk_index`, `doc_hash`, `ingested_at`, and the optional `summary` / `keywords`: one sentence and up to six comma-separated terms for the whole document, from Apple's on-device model, copied to every chunk; absent on most points — ingest-watcher#1; and the optional `published_at` / `link` of an RSS feed item, an RFC 3339 UTC time with a datetime index (`DATETIME_INDEXED`) and the item's URL — ingest-watcher#2) |
+| `RagContract` | Collection defaults (`documents_v2`, read through the alias `documents`; 384 dims, Cosine; `VERSION` model/dimension), chunking (2048 / 256 overlap) and payload keys (`text_segment`, `path`, `file`, `source`, `text_hash`, `chunk_index`, `doc_hash`, `ingested_at`, and the optional `summary` / `keywords`: one sentence and up to six comma-separated terms for the whole document, from Apple's on-device model, copied to every chunk; absent on most points — ingest-watcher#1; and the optional `published_at` / `link` of an RSS feed item, an RFC 3339 UTC time with a datetime index (`DATETIME_INDEXED`) and the item's URL — ingest-watcher#2) |
 | `RagModels` | Factories for the AllMiniLM-L6-v2 embedding model and the recursive document splitter |
 | `ChunkPayload` | Decodes a Qdrant payload into a LangChain4j `TextSegment` (text from `text_segment`, other keys copied with their types) |
 | `QdrantSearcher` | Embeds a text and searches a collection: `search(text, limit, minScore)` returns `ScoredSegment`s (payload, no vectors), `search(text, limit, minScore, sources)` only from those `source` values (empty: all); `topScore(text)` is a top-1 search without payload |
 | `CollectionCheck` | `mismatch(CollectionInfo, dimension)` — describes how a collection's vector settings differ from the contract, or `null` |
+| `CollectionAlias` | The alias readers search (rag-common#1): `target(client, alias)`, `point(client, alias, collection, dimension)` (checks the vectors, then moves the alias in one atomic change), `collectionName(model, version)` (`documents_<model>_v<n>`) |
+
+**Changing the embedding model** (rag-common#1). Readers search the alias `documents`
+(`RagContract.DOCUMENTS_ALIAS`), which names the live collection (`documents_v2`); writers name the
+collection they fill. A new model fills its own collection beside the live one; the retrieval golden
+set (`evals/retrieval.py`) compares the two; when the new one wins the alias moves
+(`cluster-build/ops/qdrant/alias.py point <collection>`), and the router embeds queries with the new
+model. `RagContract.VERSION` is the model and its vector size (`all-MiniLM-L6-v2/384`): a new model
+is a new version and a new collection. Only the mechanism exists so far; no second model has been
+tried.
 
 Points are written through LangChain4j's `QdrantEmbeddingStore`, which stores the chunk text as a
 flat string under `text_segment` and each metadata entry as its own payload key.

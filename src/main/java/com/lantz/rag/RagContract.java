@@ -14,11 +14,28 @@ import java.util.List;
 @SuppressWarnings("PMD.DataClass") // a constants holder, not a data class
 public final class RagContract {
 
-  /** Default collection name. */
+  /** Default collection name: the collection ingest-watcher fills. */
   public static final String DEFAULT_COLLECTION = "documents_v2";
+
+  /**
+   * The alias readers search (rag-common#1, {@link CollectionAlias}): it names the live collection,
+   * {@link #DEFAULT_COLLECTION} today, so a collection filled with a new embedding model can take
+   * over by moving it.
+   */
+  public static final String DOCUMENTS_ALIAS = "documents";
+
+  /** The embedding model the collection is filled with. */
+  public static final String EMBEDDING_MODEL = "all-MiniLM-L6-v2";
 
   /** Vector size of the embedding model (AllMiniLM-L6-v2). */
   public static final int DIMENSION = 384;
+
+  /**
+   * The contract's version: the embedding model and its vector size, which a reader's and a
+   * writer's must match. A new model is a new version and a new collection ({@link
+   * CollectionAlias#collectionName}).
+   */
+  public static final String VERSION = EMBEDDING_MODEL + "/" + DIMENSION;
 
   /** Vector distance the collection must use. */
   public static final Distance DISTANCE = Distance.Cosine;
