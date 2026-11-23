@@ -1,11 +1,14 @@
 package com.lantz.rag;
 
 import dev.langchain4j.model.embedding.EmbeddingModel;
+import io.qdrant.client.ConditionFactory;
 import io.qdrant.client.QdrantClient;
+import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Points.ScoredPoint;
 import io.qdrant.client.grpc.Points.SearchPoints;
 import io.qdrant.client.grpc.Points.WithPayloadSelector;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -46,11 +49,36 @@ public final class QdrantSearcher {
    */
   public List<ScoredSegment> search(final String text, final int limit, final float minScore)
       throws InterruptedException, ExecutionException {
-    final SearchPoints request =
+    return search(text, limit, minScore, List.of());
+  }
+
+  /**
+   * Like {@link #search(String, int, float)}, limited to chunks whose {@link RagContract#SOURCE} is
+   * one of {@code sources} (the {@code source} keyword index); an empty collection searches every
+   * source.
+   *
+   * @param text the text to search with
+   * @param limit maximum number of points to fetch
+   * @param minScore Qdrant score threshold
+   * @param sources the sources to search, or empty for all
+   * @return the decoded hits, in Qdrant's order
+   * @throws InterruptedException if interrupted while waiting for Qdrant
+   * @throws ExecutionException if the search fails
+   */
+  public List<ScoredSegment> search(
+      final String text, final int limit, final float minScore, final Collection<String> sources)
+      throws InterruptedException, ExecutionException {
+    final SearchPoints.Builder builder =
         request(text, limit)
             .setScoreThreshold(minScore)
-            .setWithPayload(WithPayloadSelector.newBuilder().setEnable(true).build())
-            .build();
+            .setWithPayload(WithPayloadSelector.newBuilder().setEnable(true).build());
+    if (!sources.isEmpty()) {
+      builder.setFilter(
+          Filter.newBuilder()
+              .addMust(ConditionFactory.matchKeywords(RagContract.SOURCE, List.copyOf(sources)))
+              .build());
+    }
+    final SearchPoints request = builder.build();
     final List<ScoredSegment> hits = new ArrayList<>();
     for (final ScoredPoint point : client.searchAsync(request).get()) {
       ChunkPayload.toTextSegment(point.getPayloadMap())

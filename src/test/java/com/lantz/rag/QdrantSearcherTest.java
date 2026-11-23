@@ -66,6 +66,26 @@ class QdrantSearcherTest {
   }
 
   @Test
+  void searchWithSourcesFiltersOnTheSourceKeywordAndWithoutSearchesAll() throws Exception {
+    stubSearch(List.of(point(0.9f, "first")));
+
+    assertThat(searcher.search("query", 5, 0.4f, List.of("wookieepedia", "memory-alpha")))
+        .hasSize(1);
+    SearchPoints req = captured();
+    assertThat(req.getFilter().getMustList()).hasSize(1);
+    assertThat(req.getFilter().getMust(0).getField().getKey()).isEqualTo(RagContract.SOURCE);
+    assertThat(req.getFilter().getMust(0).getField().getMatch().getKeywords().getStringsList())
+        .containsExactly("wookieepedia", "memory-alpha");
+  }
+
+  @Test
+  void searchWithoutSourcesHasNoFilter() throws Exception {
+    stubSearch(List.of());
+    assertThat(searcher.search("query", 5, 0.4f, List.of())).isEmpty();
+    assertThat(captured().hasFilter()).isFalse();
+  }
+
+  @Test
   void topScoreSearchesTopOneWithoutPayloadOrThreshold() throws Exception {
     stubSearch(List.of(point(0.63f, null)));
 
