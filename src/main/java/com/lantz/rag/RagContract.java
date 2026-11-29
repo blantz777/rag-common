@@ -14,8 +14,12 @@ import java.util.List;
 @SuppressWarnings("PMD.DataClass") // a constants holder, not a data class
 public final class RagContract {
 
-  /** Default collection name: the collection ingest-watcher fills. */
-  public static final String DEFAULT_COLLECTION = "documents_v2";
+  /**
+   * Default collection name: the collection ingest-watcher fills. Since 2026-11-28 {@code
+   * documents_v3}, each chunk embedded after its document's title (cluster-build#18); {@code
+   * documents_v2}, the chunks alone, is kept for rollback.
+   */
+  public static final String DEFAULT_COLLECTION = "documents_v3";
 
   /**
    * The alias readers search (rag-common#1, {@link CollectionAlias}): it names the live collection,
