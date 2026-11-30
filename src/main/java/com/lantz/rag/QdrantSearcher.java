@@ -1,12 +1,15 @@
 package com.lantz.rag;
 
+import com.google.protobuf.Timestamp;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import io.qdrant.client.ConditionFactory;
 import io.qdrant.client.QdrantClient;
+import io.qdrant.client.grpc.Common.DatetimeRange;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Points.ScoredPoint;
 import io.qdrant.client.grpc.Points.SearchPoints;
 import io.qdrant.client.grpc.Points.WithPayloadSelector;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -68,16 +71,36 @@ public final class QdrantSearcher {
   public List<ScoredSegment> search(
       final String text, final int limit, final float minScore, final Collection<String> sources)
       throws InterruptedException, ExecutionException {
+    return search(text, limit, minScore, sources, null);
+  }
+
+  /**
+   * Like {@link #search(String, int, float, Collection)}, also limited to chunks whose {@link
+   * RagContract#PUBLISHED_AT} is at or after {@code publishedSince} (its datetime index): feed
+   * items and dated pages. Chunks without a publish time never match a date limit.
+   *
+   * @param text the text to search with
+   * @param limit maximum number of points to fetch
+   * @param minScore Qdrant score threshold
+   * @param sources the sources to search, or empty for all
+   * @param publishedSince the earliest publish time, or {@code null} for no date limit
+   * @return the decoded hits, in Qdrant's order
+   * @throws InterruptedException if interrupted while waiting for Qdrant
+   * @throws ExecutionException if the search fails
+   */
+  public List<ScoredSegment> search(
+      final String text,
+      final int limit,
+      final float minScore,
+      final Collection<String> sources,
+      final Instant publishedSince)
+      throws InterruptedException, ExecutionException {
     final SearchPoints.Builder builder =
         request(text, limit)
             .setScoreThreshold(minScore)
             .setWithPayload(WithPayloadSelector.newBuilder().setEnable(true).build());
-    if (!sources.isEmpty()) {
-      builder.setFilter(
-          Filter.newBuilder()
-              .addMust(ConditionFactory.matchKeywords(RagContract.SOURCE, List.copyOf(sources)))
-              .build());
-    }
+    final Filter filter = filter(sources, publishedSince);
+    if (filter != null) builder.setFilter(filter);
     final SearchPoints request = builder.build();
     final List<ScoredSegment> hits = new ArrayList<>();
     for (final ScoredPoint point : client.searchAsync(request).get()) {
@@ -96,8 +119,45 @@ public final class QdrantSearcher {
    * @throws ExecutionException if the search fails
    */
   public double topScore(final String text) throws InterruptedException, ExecutionException {
-    final List<ScoredPoint> points = client.searchAsync(request(text, 1).build()).get();
+    return topScore(text, null);
+  }
+
+  /**
+   * Like {@link #topScore(String)}, among the chunks published at or after {@code publishedSince}.
+   *
+   * @param text the text to search with
+   * @param publishedSince the earliest publish time, or {@code null} for no date limit
+   * @return the best score, or {@code 0} when nothing matches
+   * @throws InterruptedException if interrupted while waiting for Qdrant
+   * @throws ExecutionException if the search fails
+   */
+  public double topScore(final String text, final Instant publishedSince)
+      throws InterruptedException, ExecutionException {
+    final SearchPoints.Builder builder = request(text, 1);
+    final Filter filter = filter(List.of(), publishedSince);
+    if (filter != null) builder.setFilter(filter);
+    final List<ScoredPoint> points = client.searchAsync(builder.build()).get();
     return points.isEmpty() ? 0 : points.get(0).getScore();
+  }
+
+  /** The source and date conditions, or {@code null} when there are none. */
+  static Filter filter(final Collection<String> sources, final Instant publishedSince) {
+    final Filter.Builder filter = Filter.newBuilder();
+    if (!sources.isEmpty()) {
+      filter.addMust(ConditionFactory.matchKeywords(RagContract.SOURCE, List.copyOf(sources)));
+    }
+    if (publishedSince != null) {
+      filter.addMust(
+          ConditionFactory.datetimeRange(
+              RagContract.PUBLISHED_AT,
+              DatetimeRange.newBuilder()
+                  .setGte(
+                      Timestamp.newBuilder()
+                          .setSeconds(publishedSince.getEpochSecond())
+                          .setNanos(publishedSince.getNano()))
+                  .build()));
+    }
+    return filter.getMustCount() == 0 ? null : filter.build();
   }
 
   private SearchPoints.Builder request(final String text, final int limit) {

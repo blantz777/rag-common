@@ -14,6 +14,7 @@ import io.qdrant.client.QdrantClient;
 import io.qdrant.client.grpc.JsonWithInt.Value;
 import io.qdrant.client.grpc.Points.ScoredPoint;
 import io.qdrant.client.grpc.Points.SearchPoints;
+import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -100,5 +101,29 @@ class QdrantSearcherTest {
   void topScoreIsZeroForAnEmptyCollection() throws Exception {
     stubSearch(List.of());
     assertThat(searcher.topScore("query")).isZero();
+  }
+
+  @Test
+  void aDateLimitAddsAPublishedAtRangeBesideTheSources() throws Exception {
+    stubSearch(List.of(point(0.9f, "first")));
+    Instant since = Instant.parse("2026-11-23T00:00:00Z");
+
+    searcher.search("query", 5, 0.4f, List.of("infoq-java"), since);
+
+    SearchPoints req = captured();
+    assertThat(req.getFilter().getMustList()).hasSize(2);
+    assertThat(req.getFilter().getMust(1).getField().getKey()).isEqualTo(RagContract.PUBLISHED_AT);
+    assertThat(req.getFilter().getMust(1).getField().getDatetimeRange().getGte().getSeconds())
+        .isEqualTo(since.getEpochSecond());
+  }
+
+  @Test
+  void topScoreSinceFiltersOnlyOnTheDate() throws Exception {
+    stubSearch(List.of(point(0.71f, null)));
+
+    assertThat(searcher.topScore("query", Instant.parse("2026-11-29T00:00:00Z"))).isEqualTo(0.71f);
+    SearchPoints req = captured();
+    assertThat(req.getFilter().getMustList()).hasSize(1);
+    assertThat(req.getFilter().getMust(0).getField().getKey()).isEqualTo(RagContract.PUBLISHED_AT);
   }
 }
