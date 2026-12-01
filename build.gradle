@@ -71,7 +71,9 @@ ext {
     // Versions Ai-router resolves through the LangChain4j BOM 1.24.1.
     langchain4jVersion       = '1.24.1'
     langchain4jEmbedVersion  = '1.24.1-beta34'
-    qdrantClientVersion      = '1.17.0'
+    // The version langchain4j-qdrant 1.24.1-beta34 brings (ingest-watcher); Ai-router gets it
+    // from here alone since it dropped that module (Ai-router#34).
+    qdrantClientVersion      = '1.20.0'
 }
 
 dependencies {
