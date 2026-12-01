@@ -68,9 +68,9 @@ repositories {
 }
 
 ext {
-    // Versions Ai-router resolves through the LangChain4j BOM 1.23.0.
-    langchain4jVersion       = '1.23.0'
-    langchain4jEmbedVersion  = '1.23.0-beta33'
+    // Versions Ai-router resolves through the LangChain4j BOM 1.24.1.
+    langchain4jVersion       = '1.24.1'
+    langchain4jEmbedVersion  = '1.24.1-beta34'
     qdrantClientVersion      = '1.17.0'
 }
 
