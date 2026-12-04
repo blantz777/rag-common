@@ -3,6 +3,7 @@ package com.lantz.rag;
 import io.qdrant.client.grpc.Collections.CollectionInfo;
 import io.qdrant.client.grpc.Collections.VectorParams;
 import io.qdrant.client.grpc.Collections.VectorsConfig;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Checks that a collection's vector settings match the embedding model: one unnamed vector of the
@@ -21,7 +22,7 @@ public final class CollectionCheck {
    * @return the problem, or {@code null} when the collection matches
    */
   @SuppressWarnings("PMD.OnlyOneReturn") // guard clauses read clearer than one exit here
-  public static String mismatch(final CollectionInfo info, final int dimension) {
+  public static @Nullable String mismatch(final CollectionInfo info, final int dimension) {
     final VectorsConfig vectors = info.getConfig().getParams().getVectorsConfig();
     if (!vectors.hasParams()) {
       return "it uses named vectors; the router expects one unnamed vector";

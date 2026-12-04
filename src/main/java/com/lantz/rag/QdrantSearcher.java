@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Embeds a text and searches a collection over the gRPC client, reading Qdrant's own scores and the
@@ -93,7 +94,7 @@ public final class QdrantSearcher {
       final int limit,
       final float minScore,
       final Collection<String> sources,
-      final Instant publishedSince)
+      final @Nullable Instant publishedSince)
       throws InterruptedException, ExecutionException {
     final SearchPoints.Builder builder =
         request(text, limit)
@@ -131,7 +132,7 @@ public final class QdrantSearcher {
    * @throws InterruptedException if interrupted while waiting for Qdrant
    * @throws ExecutionException if the search fails
    */
-  public double topScore(final String text, final Instant publishedSince)
+  public double topScore(final String text, final @Nullable Instant publishedSince)
       throws InterruptedException, ExecutionException {
     final SearchPoints.Builder builder = request(text, 1);
     final Filter filter = filter(List.of(), publishedSince);
@@ -141,7 +142,8 @@ public final class QdrantSearcher {
   }
 
   /** The source and date conditions, or {@code null} when there are none. */
-  static Filter filter(final Collection<String> sources, final Instant publishedSince) {
+  static @Nullable Filter filter(
+      final Collection<String> sources, final @Nullable Instant publishedSince) {
     final Filter.Builder filter = Filter.newBuilder();
     if (!sources.isEmpty()) {
       filter.addMust(ConditionFactory.matchKeywords(RagContract.SOURCE, List.copyOf(sources)));
