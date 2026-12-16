@@ -15,11 +15,12 @@ import java.util.List;
 public final class RagContract {
 
   /**
-   * Default collection name: the collection ingest-watcher fills. Since 2026-11-28 {@code
-   * documents_v3}, each chunk embedded after its document's title (cluster-build#18); {@code
-   * documents_v2}, the chunks alone, is kept for rollback.
+   * Default collection name: the collection ingest-watcher fills. Since 2026-12-16 {@code
+   * documents_v4}: each chunk embedded after its document's title (cluster-build#18), and every
+   * file chunked again after the chunker fix (ingest-watcher#8). {@code documents_v3}, with the old
+   * chunks, is kept for rollback.
    */
-  public static final String DEFAULT_COLLECTION = "documents_v3";
+  public static final String DEFAULT_COLLECTION = "documents_v4";
 
   /**
    * The alias readers search (rag-common#1, {@link CollectionAlias}): it names the live collection,
