@@ -43,3 +43,7 @@ Build it with its consumers through the composite build: `cd ~/git/ai/cluster-bu
 directly). An app built on its own resolves `com.lantz:rag-common:1.0.1-SNAPSHOT` from the `ai` org's
 Maven registry on Forgejo, where CI publishes it after a passing push to master (`./gradlew
 publishLibraries` in cluster-build publishes by hand).
+
+## Licence
+
+This library is licensed under the GNU Lesser General Public License, version 3 or later (LGPL-3.0-or-later). See [COPYING.LESSER](COPYING.LESSER), which adds to the GNU General Public License in [COPYING](COPYING).
