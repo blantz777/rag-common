@@ -103,6 +103,13 @@ class CollectionAliasTest {
         .thenReturn(Futures.immediateFuture(CollectionOperationResponse.getDefaultInstance()));
 
     assertThat(CollectionAlias.point(client, "documents", "documents_v2", 384)).isEmpty();
+    @SuppressWarnings("unchecked")
+    ArgumentCaptor<List<AliasOperations>> ops = ArgumentCaptor.forClass(List.class);
+    verify(client).updateAliasesAsync(ops.capture());
+    assertThat(ops.getValue()).hasSize(1);
+    assertThat(ops.getValue().get(0).hasDeleteAlias()).isFalse();
+    assertThat(ops.getValue().get(0).getCreateAlias().getCollectionName())
+        .isEqualTo("documents_v2");
     assertThatThrownBy(() -> CollectionAlias.point(client, "documents", "wrong", 384))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("vector size 768");
