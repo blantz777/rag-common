@@ -119,6 +119,16 @@ public final class RagContract {
    */
   public static final String LINK = "link";
 
+  /**
+   * Payload key holding the name of the embedding model the point's vector was made with ({@link
+   * #EMBEDDING_MODEL} for this contract; rag-common#3). A vector says nothing about where it came
+   * from, and two models can share a size: with the name on every point, a collection that holds
+   * vectors of more than one model can be found by counting, and a point written by a writer on
+   * another model stands out. Points written before 2026-12-23 got it from {@code
+   * cluster-build/ops/qdrant/model.py backfill}.
+   */
+  public static final String MODEL = "embedding_model";
+
   /** Payload keys that carry a keyword index (delete-by-path, source delete and filter). */
   public static final List<String> KEYWORD_INDEXED = List.of(PATH, TEXT_HASH, SOURCE);
 

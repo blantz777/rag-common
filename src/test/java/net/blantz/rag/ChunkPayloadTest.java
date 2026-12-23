@@ -77,6 +77,18 @@ class ChunkPayloadTest {
   }
 
   @Test
+  void readsTheEmbeddingModelsNameWhenThePointSaysIt() {
+    assertThat(ChunkPayload.model(Map.of(RagContract.MODEL, str(RagContract.EMBEDDING_MODEL))))
+        .contains("all-MiniLM-L6-v2");
+    assertThat(ChunkPayload.model(Map.of(RagContract.TEXT_SEGMENT, str("text")))).isEmpty();
+    assertThat(ChunkPayload.model(Map.of(RagContract.MODEL, str(" ")))).isEmpty();
+    assertThat(
+            ChunkPayload.model(
+                Map.of(RagContract.MODEL, Value.newBuilder().setIntegerValue(384).build())))
+        .isEmpty();
+  }
+
+  @Test
   void emptyWithoutText() {
     assertThat(ChunkPayload.toTextSegment(Map.of(RagContract.SOURCE, str("x")))).isEmpty();
   }

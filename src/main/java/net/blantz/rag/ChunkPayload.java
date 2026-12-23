@@ -51,6 +51,19 @@ public final class ChunkPayload {
   }
 
   /**
+   * The embedding model a point's vector was made with ({@link RagContract#MODEL}).
+   *
+   * @param payload the point's payload
+   * @return the model's name, or empty for a point that does not say
+   */
+  public static Optional<String> model(final Map<String, Value> payload) {
+    final Value model = payload.get(RagContract.MODEL);
+    return model != null && model.hasStringValue() && !model.getStringValue().isBlank()
+        ? Optional.of(model.getStringValue())
+        : Optional.empty();
+  }
+
+  /**
    * Copies one payload value into the metadata with its own type. Reading every value as a string
    * turned the integer {@link RagContract#CHUNK_INDEX} into {@code ""}. Booleans are stored as
    * strings ({@link Metadata} has no boolean type); null, list and struct values are not part of
