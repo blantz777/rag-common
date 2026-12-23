@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU Lesser General Public License along
  * with this library. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.rag;
+package net.blantz.rag;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;

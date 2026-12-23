@@ -1,6 +1,6 @@
 # rag-common
 
-`com.lantz:rag-common` — the Qdrant RAG contract shared by **ingest-watcher** (writes the
+`net.blantz:rag-common` — the Qdrant RAG contract shared by **ingest-watcher** (writes the
 collection) and **Ai-router** (searches it). Plain Java 27, no Spring.
 
 | Class | What it holds |
@@ -40,7 +40,7 @@ both apps.
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh rag-common` (rag-common, ingest-watcher, Ai-router — the apps get this source
-directly). An app built on its own resolves `com.lantz:rag-common:1.0.1-SNAPSHOT` from the `ai` org's
+directly). An app built on its own resolves `net.blantz:rag-common:1.0.1-SNAPSHOT` from the `ai` org's
 Maven registry on Forgejo, where CI publishes it after a passing push to master (`./gradlew
 publishLibraries` in cluster-build publishes by hand).
 
