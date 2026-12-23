@@ -58,7 +58,8 @@ public final class ChunkPayload {
    */
   public static Optional<String> model(final Map<String, Value> payload) {
     final Value model = payload.get(RagContract.MODEL);
-    return model != null && model.hasStringValue() && !model.getStringValue().isBlank()
+    // A value that is not a string reads as "", so it needs no check of its own.
+    return model != null && !model.getStringValue().isBlank()
         ? Optional.of(model.getStringValue())
         : Optional.empty();
   }
